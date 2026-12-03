@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#0b0e14] px-6 text-center">
@@ -12,9 +14,23 @@ export default function Home() {
         released only when you&apos;re truly gone, and only to the people you
         chose.
       </p>
-      <p className="mt-10 text-sm text-[#9ca3af]/60">
-        The lantern is being lit. Check back soon.
-      </p>
+      <div className="mt-10 flex flex-col items-center gap-4">
+        <Link
+          href="/auth/sign-in"
+          className="rounded-full bg-amber-500 px-8 py-3 text-base font-medium text-[#0b0e14] transition hover:bg-amber-400"
+        >
+          Sign in
+        </Link>
+        <p className="text-sm text-[#9ca3af]">
+          New here?{" "}
+          <Link
+            href="/auth/sign-up"
+            className="text-amber-500/90 underline-offset-4 hover:underline"
+          >
+            Create account
+          </Link>
+        </p>
+      </div>
     </main>
   );
 }
